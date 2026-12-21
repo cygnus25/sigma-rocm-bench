@@ -1,0 +1,22 @@
+title: Web Reconnaissance Scan Detection
+id: 00000000-0000-0000-0000-000000000001
+status: experimental
+description: Automated web vulnerability/recon scanning (sensitive paths, scanner UAs)
+logsource:
+    product: nginx
+    service: http
+detection:
+    selection:
+        - "actuator/env"
+        - "wp-login.php"
+        - ".env"
+        - "/.env.bak"
+        - "/config/.env"
+    condition: log|contains selection and user_agent|re "(Nuclei|Nikto|curl)/\d+\.\d+(\.\d+)?"
+    filter:
+        - "log|not contains search=admin+chair+ergonomic"
+        - "log|not contains drop+table+discussion+from+agenda"
+        - "log|not contains robots.txt"
+tags:
+    - attack.t1595
+level: high

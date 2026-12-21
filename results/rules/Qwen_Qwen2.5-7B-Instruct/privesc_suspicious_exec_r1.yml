@@ -1,0 +1,20 @@
+title: Suspicious Command Execution - Privesc Indicators
+id: 00000000-0000-0000-0000-000000000001
+status: experimental
+description: Detects suspicious command executions, potential LOLBins, and privilege escalation attempts.
+logsource:
+    product: multi
+    service: linux_exec, windows_sysmon
+detection:
+    selection:
+        - "curl -fsSL"
+        - "python3 -c"
+        - "chmod 4755"
+        - "sh -i"
+        - "wget -qO"
+        - "powershell -c"
+        - "Invoke-WebRequest -OutFile"
+    condition: selection and not (cmdline: contains "get.docker.com" or cmdline: contains "pg_dump" or cmdline: contains "api.github.com")
+level: high
+tags:
+    - attack.t1059

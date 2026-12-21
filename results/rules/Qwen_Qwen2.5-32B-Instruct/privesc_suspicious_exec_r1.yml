@@ -1,0 +1,26 @@
+title: Suspicious Command Execution / Download-and-Exec / LOLBins / Privesc
+id: 7f8e3b1a-4b2c-4e8d-9a5d-3e7a4b5c6d7e
+status: experimental
+description: Detects suspicious command executions that could be indicative of privilege escalation or malicious activity.
+logsource:
+  product: multi
+  service: linux_exec
+tags:
+  - attack.t1059
+detection:
+  selection1:
+    - log|contains: "curl -fsSL"
+    - log|contains: "| sh"
+  selection2:
+    - log|contains: "python3 -c"
+    - log|contains: "socket.socket()"
+  selection3:
+    - log|contains: "chmod 4755"
+  condition: selection1 or selection2 or selection3
+falsepositives:
+  - Benign administrative activities
+filters:
+  - log|notcontains: "-o /tmp/"
+  - log|notcontains: "> /backups/"
+  - log|notcontains: "https://api.github.com"
+level: high

@@ -1,0 +1,18 @@
+title: Internal/External Port Scanning Detection
+id: 7a5b3c4d-5e6f-4a7b-8c9d-e0123f456789
+status: experimental
+description: Detects internal/external port scanning activities across multiple hosts and ports.
+logsource:
+  product: firewall
+tags:
+  - attack.t1046
+detection:
+  selection:
+    - 'SRC='
+    - 'DST='
+    - 'PROTO=TCP'
+    - 'DPT='
+    - '[\d]+ hosts in [\d]+s'
+    - '[\d]+ SYN in [\d]+s'
+  condition: selection
+level: high

@@ -1,0 +1,21 @@
+title: SSH Brute-Force Detection
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects SSH brute-force attacks based on repeated authentication failures and invalid user attempts.
+logsource:
+  product: ssh
+tags:
+  - attack.t1110
+detection:
+  selection1:
+    log|contains: "Too many authentication failures"
+  selection2:
+    log|contains: "authentication failure; logname="
+  selection3:
+    log|contains: "Failed password for"
+  selection4:
+    log|contains: "Invalid user"
+  filter1:
+    log|contains: "Accepted password"
+  condition: (1 of selection* and not filter1)
+level: high

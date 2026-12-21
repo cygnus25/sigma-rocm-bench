@@ -1,0 +1,20 @@
+title: Firewall Port Scan Detection
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects internal/external port scanning activities across multiple hosts and ports.
+logsource:
+  product: firewall
+tags:
+  - attack.t1046
+detection:
+  selection:
+    - 'ALERT SRC='
+    - 'DST='
+    - 'PROTO=TCP'
+    - 'DPT='
+    - 'hosts in'
+  filter:
+    - '1 host'
+    - 'DPT=443'
+  condition: selection and not filter
+level: high

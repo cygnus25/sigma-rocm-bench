@@ -1,0 +1,22 @@
+title: Data Exfiltration via DNS Tunneling
+id: 7f8e3b1a-4c2d-4b5e-9a12-abcdeffedcba
+status: experimental
+description: Detects potential data exfiltration or C2 activity through DNS tunneling.
+logsource:
+  product: multi
+tags:
+  - attack.t1041
+detection:
+  selection1:
+    - log|contains: 'query:'
+    - log|re: 'client \S+#\d+: query: [\w\d.-]+:[\w\d.-]+\.update-check-live\.top'
+  selection2:
+    - log|contains: 'mysqldump'
+    - log|contains: 'scp'
+  selection3:
+    - log|contains: 'tar|curl'
+    - log|contains: 'OUTBOUND ALLOW'
+  condition: 1 of selection*
+falsepositives:
+  - Legitimate administrative activities
+level: high

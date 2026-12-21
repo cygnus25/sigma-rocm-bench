@@ -1,0 +1,16 @@
+title: SSH Brute-Force Detection
+id: 78b5e5a0-9a1c-4c1a-bc1a-1c1a1c1a1c1a
+status: experimental
+description: SSH brute-force / repeated authentication failures
+logsource:
+    product: ssh
+    service: sshd
+tags:
+    - attack.t1110
+detection:
+    selection:
+        - "Disconnecting authenticating user"
+        - "pam_unix(sshd:auth): authentication failure"
+        - "Failed password for"
+    condition: selection
+level: high

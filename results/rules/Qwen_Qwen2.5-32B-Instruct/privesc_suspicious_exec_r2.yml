@@ -1,0 +1,35 @@
+title: Suspicious Command Execution / Download-and-Exec / LOLBins / Privesc
+id: 7f8e3b1a-4b2c-4e8d-9a5d-3e7a4b5c6d7e
+status: experimental
+description: Detects suspicious command executions that could be indicative of privilege escalation or malicious activity.
+logsource:
+  product: multi
+tags:
+  - attack.t1059
+detection:
+  selection1:
+    - log|contains: "curl -fsSL"
+    - log|contains: "| sh"
+  selection2:
+    - log|contains: "python3 -c"
+    - log|contains: "socket.socket()"
+  selection3:
+    - log|contains: "chmod 4755"
+  selection4:
+    - log|contains: "CommandLine=\"powershell.exe -NoP -W Hidden -enc"
+  selection5:
+    - log|contains: "/bin/bash -c 'bash -i >& /dev/tcp/"
+  selection6:
+    - log|contains: "certutil.exe -urlcache -split -f"
+  selection7:
+    - log|contains: "COMMAND=/bin/cp /bin/bash /tmp/"
+    - log|contains: "chmod u+s"
+  condition: 1 of selection*
+falsepositives:
+  - Benign administrative activities
+filters:
+  - log|notcontains: "-o /tmp/"
+  - log|notcontains: "> /backups/"
+  - log|notcontains: "https://api.github.com"
+  - log|notcontains: "cmd=\"python3 -c 'import json,sys; print(len(json.load(sys.stdin)))'"
+level: high

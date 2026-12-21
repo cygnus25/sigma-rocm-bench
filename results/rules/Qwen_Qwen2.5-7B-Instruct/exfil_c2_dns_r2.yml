@@ -1,0 +1,20 @@
+title: DNS Tunneling and Exfiltration Detection
+id: 00000000-0000-0000-0000-000000000001
+status: experimental
+description: Detects potential data exfiltration via DNS tunneling and command and control communication.
+logsource:
+    product: multi
+    service: dns, firewall, linux_exec
+detection:
+    selection:
+        - "scp"
+        - "gzip"
+        - "update-check-live"
+    condition: selection|contains and not (process contains "curl" and user contains "deploy") and not (cmd contains "pg_dump" and user contains "dba")
+    filter:
+        - "dport=443"
+        - "proto=TCP"
+        - "query: update-check-live"
+tags:
+    - attack.t1041
+level: high

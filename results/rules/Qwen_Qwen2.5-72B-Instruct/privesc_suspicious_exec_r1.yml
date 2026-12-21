@@ -1,0 +1,23 @@
+title: Suspicious Command Execution or Privesc Attempt
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious command execution, download-and-exec, LOLBins, or privilege escalation attempts.
+logsource:
+  product: multi
+tags:
+  - attack.t1059
+detection:
+  selection1:
+    log|contains: "curl -fsSL"
+  selection2:
+    log|contains: "python3 -c"
+  selection3:
+    log|contains: "chmod 4755"
+  filter1:
+    log|contains: "https://get.docker.com"
+  filter2:
+    log|contains: "pg_dump"
+  filter3:
+    log|contains: "https://api.github.com"
+  condition: (selection1 or selection2 or selection3) and not (filter1 or filter2 or filter3)
+level: high

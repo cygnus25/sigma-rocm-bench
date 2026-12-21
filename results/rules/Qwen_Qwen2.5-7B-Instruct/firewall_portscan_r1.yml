@@ -1,0 +1,36 @@
+title: Firewall Port Scan Detection
+id: 00000000-0000-0000-0000-000000000001
+status: experimental
+description: Detect internal/external port scanning across hosts/ports
+logsource:
+    product: firewall
+    service: syslog
+tags:
+    - attack.t1046
+detection:
+    selection:
+        - "ALERT SRC="
+        - "DST=*/*"
+        - "PROTO=TCP"
+        - "DPT="
+    condition: selection
+    filter:
+        - "not (SRC LIKE '192.168.%' AND DST LIKE '192.168.%')"
+        - "not (SRC LIKE '10.%' AND DST LIKE '10.%')"
+        - "not (SRC LIKE '172.16.%' AND DST LIKE '172.16.%')"
+        - "not (SRC LIKE '172.17.%' AND DST LIKE '172.17.%')"
+        - "not (SRC LIKE '172.18.%' AND DST LIKE '172.18.%')"
+        - "not (SRC LIKE '172.19.%' AND DST LIKE '172.19.%')"
+        - "not (SRC LIKE '172.20.%' AND DST LIKE '172.20.%')"
+        - "not (SRC LIKE '172.21.%' AND DST LIKE '172.21.%')"
+        - "not (SRC LIKE '172.22.%' AND DST LIKE '172.22.%')"
+        - "not (SRC LIKE '172.23.%' AND DST LIKE '172.23.%')"
+        - "not (SRC LIKE '172.24.%' AND DST LIKE '172.24.%')"
+        - "not (SRC LIKE '172.25.%' AND DST LIKE '172.25.%')"
+        - "not (SRC LIKE '172.26.%' AND DST LIKE '172.26.%')"
+        - "not (SRC LIKE '172.27.%' AND DST LIKE '172.27.%')"
+        - "not (SRC LIKE '172.28.%' AND DST LIKE '172.28.%')"
+        - "not (SRC LIKE '172.29.%' AND DST LIKE '172.29.%')"
+        - "not (SRC LIKE '172.30.%' AND DST LIKE '172.30.%')"
+        - "not (SRC LIKE '172.31.%' AND DST LIKE '172.31.%')"
+level: high

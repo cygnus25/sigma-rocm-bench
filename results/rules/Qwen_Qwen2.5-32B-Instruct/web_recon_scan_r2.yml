@@ -1,0 +1,32 @@
+title: Web Recon Scan Detection
+id: 7a5b4c6d-8e9f-0g1h-2i3j-4k5l6m7n8o9p
+status: experimental
+description: Detects automated web vulnerability/recon scanning activities by identifying sensitive paths and known scanner User-Agents.
+logsource:
+  product: nginx
+tags:
+  - attack.t1595
+detection:
+  selection1:
+    - log|contains: "GET /actuator/env"
+    - log|contains: "GET /wp-login.php"
+    - log|contains: "GET /.env"
+    - log|contains: "GET /api/v1/users/../../admin"
+    - log|contains: "GET /aws/credentials"
+    - log|contains: "GET /.aws/config"
+    - log|contains: "GET /id_rsa"
+    - log|contains: "GET /docker-compose.yml"
+    - log|contains: "GET /backup.sql.gz"
+    - log|contains: "GET /phpmyadmin/index.php"
+    - log|contains: "GET /.git/config"
+    - log|contains: "Nuclei/"
+    - log|contains: "Nikto/"
+    - log|contains: "BurpSuite/"
+    - log|contains: "gobuster/"
+    - log|contains: "masscan/"
+  filter1:
+    - log|contains: "GET /status"
+  condition: selection1 and not filter1
+falsepositives:
+  - Benign administrative or monitoring activities may occasionally trigger this rule.
+level: high

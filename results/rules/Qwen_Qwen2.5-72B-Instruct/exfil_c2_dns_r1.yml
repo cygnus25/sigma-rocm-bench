@@ -1,0 +1,17 @@
+title: Data Exfiltration / C2 / DNS Tunneling
+id: 123e4567-e89b-12d3-a456-426614174000
+status: experimental
+description: Detects potential data exfiltration, command and control (C2) activities, or DNS tunneling based on suspicious patterns in firewall, DNS, and Linux execution logs.
+logsource:
+  product: multi
+tags:
+  - attack.t1041
+detection:
+  selection1:
+    log|contains: "OUTBOUND ALLOW src= dst= dport=443 proto=TCP bytes="
+  selection2:
+    log|contains: "cmd=\"mysqldump --all-databases | gzip | scp -o StrictHostKeyChecking=no -"
+  selection3:
+    log|contains: "query: dXNlcjpwYXNz:"
+  condition: 1 of selection*
+level: high
