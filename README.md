@@ -4,7 +4,7 @@ Instead of routing every production log through an LLM (cost + latency + prompt-
 
 Companion repos: [soc-realdata-rocm](https://github.com/cygnus25/soc-realdata-rocm) (zero-synthetic follow-up), [private-log-triage](https://github.com/cygnus25/private-log-triage), and [phish-triage-rocm](https://github.com/cygnus25/phish-triage-rocm).
 
-![Execution-verified Sigma rule authoring: Round 1 vs. Round 2 F1, FPR, and held-out injections](assets/sigma-r1-r2-findings.svg)
+![Execution-verified Sigma rule authoring: Round 1 vs. Round 2 F1, FPR, and held-out injections](assets/sigma-r1-r2-findings.jpg)
 
 ## Protocol (Zero Leakage on Adversarial Rows)
 
